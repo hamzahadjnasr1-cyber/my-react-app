@@ -1,6 +1,12 @@
+import { useState } from "react";
 import Image from "./assets/logo4.png"
 function StudentCard(props)
 {
+    const [cv,setcv]=useState(false)
+    function masq ()
+    {
+        setcv(!cv)
+    }
     return(
          <div id="d0">
           <div id="d2"><h1>FICHE ETUDIANT : 2026-2027</h1></div>
@@ -9,8 +15,13 @@ function StudentCard(props)
             <ul>
                 <li>NOM: {props.nom}</li>
                 <li>PRENOM: {props.prn}</li>
-                <li>EMAIL: {props.em}</li>
-                <li>TEL: {props.tel}</li>
+
+                {cv&&(
+                    <>
+                    <li>EMAIL: {props.em}</li>
+                    <li>TEL: {props.tel}</li>
+                    </>
+                )}
                 <li>FILIRE: {props.sec}</li>
                 <li>ANNEE D'ETUDE: {props.ann}</li>
                 <li>GROUP: {props.gr}</li>
@@ -21,7 +32,10 @@ function StudentCard(props)
 
           </div> 
           
-          <button>connecter</button>
+          
+          <button onClick={masq} id="b2" >masquer</button>
+          <button onClick={()=>props.onSupprimer(props.id)} id="b3">supp</button>
+          <button onClick={()=>props.onmodifier(props.id)} >modifier</button>
           
         
           
