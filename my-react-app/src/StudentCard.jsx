@@ -25,7 +25,7 @@ function StudentCard(props)
                 <li>FILIRE: {props.sec}</li>
                 <li>ANNEE D'ETUDE: {props.ann}</li>
                 <li>GROUP: {props.gr}</li>
-                <li>VILLE:MAHDIA</li>
+                <li>VILLE:{props.ville}</li>
             </ul>
             
 
@@ -35,7 +35,7 @@ function StudentCard(props)
           
           <button onClick={masq} id="b2" >masquer</button>
           <button onClick={()=>props.onSupprimer(props.id)} id="b3">supp</button>
-          <button onClick={()=>props.onmodifier(props.id)} >modifier</button>
+          <button onClick={()=>props.onmodifier(props.etudiant)} >modifier</button>
           
         
           

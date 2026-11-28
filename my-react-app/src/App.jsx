@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import StudentCard from "./StudentCard.jsx"
 import { Counter } from './counter.jsx'
+import StudentForm from './StudentForm.jsx'
 
 
 
@@ -47,6 +48,30 @@ function App() {
 )
 
 
+const [etudiantAModifier,setetudiantAModifier]= useState(null);
+
+function modifierEtudiant(etudiant)
+{
+  setetudiantAModifier(etudiant);
+}
+
+
+function enregistrerModification(etudiantModifie)
+{
+  setetd((etd) =>
+    etd.map((etudiant) =>
+      etudiant.id=== etudiantAModifier.id
+        ?{...etudiantModifie, id: etudiant.id}
+        : etudiant
+
+
+    ),
+  );
+  setetudiantAModifier(null);
+}
+
+
+
   function ajouteretd()
   {
       const nvetd={
@@ -90,6 +115,19 @@ function App() {
     }
   }
 
+
+  function ajouterEtudiant(nvetd)
+  {
+    const etdav={
+      ...nvetd,
+      id:Date.now(),
+    };
+    setetd((etd)=>[...etd,etdav]);
+  }
+
+
+
+
   
    
 
@@ -108,8 +146,10 @@ function App() {
         sec={item.sec}
         ann={item.ann}
         gr={item.gr}
+        ville={item.ville}
         onSupprimer={supp}
-        onmodifier={modifier}
+        onmodifier={modifierEtudiant}
+        
           
       
       
@@ -118,7 +158,16 @@ function App() {
       
       ))}
 
+    <StudentForm
+      key={etudiantAModifier ? etudiantAModifier.id :"nouveau"}
+      onajouterEtudiant={ajouterEtudiant}
+      etudiantAModifier={etudiantAModifier}
+      onModifierEtudiant={enregistrerModification}
     
+    
+    
+    
+    />
     <Counter/> 
     
     
