@@ -1,0 +1,40 @@
+import defaultImg from "./assets/logo4.png";
+
+export const initialEtudiants = [
+  {
+    id: 1,
+    nom: "HADJ NASR",
+    prn: "HAMZA",
+    em: "hamzahajnasr@gmail.com",
+    tel: "2098354",
+    sec: "science info :glsi",
+    ann: "2eme annee",
+    gr: "glsib grp1",
+    ville: "Mahdia",
+    image: defaultImg,
+  },
+  {
+    id: 2,
+    nom: "Boubaker",
+    prn: "Slim",
+    em: "slimboubaker@gmail.com",
+    tel: "+216 99 999 999",
+    sec: "Génie Logiciel et Systèmes d'Information",
+    ann: "2ème année",
+    gr: "GLSI 2",
+    ville: "Mahdia",
+    image: defaultImg,
+  },
+  {
+    id: 3,
+    nom: "Trabelsi",
+    prn: "Sarra",
+    em: "sarra.trabelsi@gmail.com",
+    tel: "+216 11 111 111",
+    sec: "Licence Computer Science",
+    ann: "1ère année",
+    gr: "LCS 1",
+    ville: "Non renseignée",
+    image: defaultImg,
+  },
+];
